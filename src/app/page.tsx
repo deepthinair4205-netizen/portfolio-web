@@ -1,810 +1,515 @@
+// import Image from "next/image";
 
-// import Link from "next/link";
+// const nav = [
+//   { label: "About", href: "#about" },
+//   { label: "Skills", href: "#skills" },
+//   { label: "Projects", href: "#projects" },
+//   { label: "Contact", href: "#contact" },
+// ];
 
-// type Post = {
-//   id: number;
-//   title: string;
-//   desc: string;
-//   tag: string;
-//   date: string;
-//   image: string;
-//   link: string;
-// };
+// const stats = [
+//   { value: "1+", label: "Years Learning" },
+//   { value: "5+", label: "Projects Built" },
+//   { value: "10+", label: "Technologies" },
+// ];
 
-// const posts: Post[] = [
+// const skillGroups = [
+//   { title: "Frontend", items: ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Next.js"] },
+//   { title: "Styling", items: ["Tailwind CSS", "Responsive Design", "Flexbox & Grid"] },
+//   { title: "Tools", items: ["Git & GitHub", "VS Code", "npm", "Vercel"] },
+// ];
+
+// const projects = [
 //   {
-//     id: 1,
-//     title: "Top 5 SEO Strategies to Boost Your Website Traffic in 2024",
-//     desc: "Unlock the secrets to climbing search engine rankings and attracting more visitors.",
-//     tag: "SEO Optimization",
-//     date: "15 Jan 2024",
-//     image: "https://picsum.photos/seed/seo/900/600",
+//     title: "Expense Tracker",
+//     desc: "React app to add and track daily expenses with a clean card based UI.",
+//     tech: ["React", "CSS"],
 //     link: "#",
 //   },
 //   {
-//     id: 2,
-//     title: "The Ultimate Guide to Engaging Your Audience on Social Media",
-//     desc: "Learn how to grow and engage your audience.",
-//     tag: "Social Media",
-//     date: "20 Feb 2024",
-//     image: "https://picsum.photos/seed/social/600/600",
+//     title: "Password Generator",
+//     desc: "Generates strong random passwords with adjustable length and options.",
+//     tech: ["React", "Hooks"],
 //     link: "#",
 //   },
 //   {
-//     id: 3,
-//     title: "Creative Content Strategies for Businesses in 2024",
-//     desc: "Fresh ideas to make your content stand out.",
-//     tag: "Content Marketing",
-//     date: "05 Mar 2024",
-//     image: "https://picsum.photos/seed/content/600/600",
-//     link: "#",
-//   },
-//   {
-//     id: 4,
-//     title: "Modern Web Design Trends You Need to Know in 2025",
-//     desc: "Stay ahead of the curve with the latest UI/UX design trends.",
-//     tag: "Web Design",
-//     date: "10 Apr 2025",
-//     image: "https://picsum.photos/seed/webdesign/800/500",
-//     link: "#",
-//   },
-//   {
-//     id: 5,
-//     title: "Boost Your Online Store Sales with These Proven Tips",
-//     desc: "Learn how to optimize your store experience for better conversions.",
-//     tag: "E-Commerce",
-//     date: "12 May 2025",
-//     image: "https://picsum.photos/seed/ecommerce/800/500",
-//     link: "#",
-//   },
-//   {
-//     id: 6,
-//     title: "How to Build a Strong Brand Identity in a Competitive Market",
-//     desc: "Discover strategies to make your brand stand out and last.",
-//     tag: "Branding",
-//     date: "18 Jun 2025",
-//     image: "https://picsum.photos/seed/branding/800/500",
-//     link: "#",
+//     title: "Blog Page",
+//     desc: "Responsive blog listing page built with Next.js and Tailwind CSS.",
+//     tech: ["Next.js", "Tailwind"],
+//     link: "/blogs",
 //   },
 // ];
 
-// function Tag({ children }: { children: React.ReactNode }) {
-//   return (
-//     <span className="rounded-full bg-black px-3 py-1 text-xs font-medium text-white">
-//       {children}
-//     </span>
-//   );
-// }
-
-// function Arrow({ href }: { href: string }) {
-//   return (
-//     <Link
-//       href={href}
-//       aria-label="Read post"
-//       className="flex h-10 w-10 items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-900 transition hover:bg-black hover:text-white"
-//     >
-//       ↗
-//     </Link>
-//   );
-// }
-
 // export default function Home() {
-//   const [featured, side1, side2, ...rest] = posts;
-
 //   return (
-//     <main className="min-h-screen bg-zinc-100 px-4 py-10 text-zinc-900">
-//       <div className="mx-auto max-w-6xl space-y-6">
-//         <h1 className="text-3xl font-bold">Blog</h1>
-
-//         {/* Top section */}
-//         <div className="grid gap-6 lg:grid-cols-2">
-//           {/* Featured */}
-//           <article className="rounded-2xl bg-white p-2 shadow-sm">
-//             {/* eslint-disable-next-line @next/next/no-img-element */}
-//             <img
-//               src={featured.image}
-//               alt={featured.title}
-//               className="h-64 w-full rounded-xl object-cover sm:h-80"
-//             />
-//             <div className="p-5">
-//               <div className="mb-3 flex items-center justify-between">
-//                 <Tag>{featured.tag}</Tag>
-//                 <span className="text-xs text-zinc-400">{featured.date}</span>
-//               </div>
-//               <h2 className="mb-2 text-xl font-bold">{featured.title}</h2>
-//               <p className="text-sm text-zinc-500">{featured.desc}</p>
-//               <div className="mt-4 flex justify-end">
-//                 <Arrow href={featured.link} />
-//               </div>
-//             </div>
-//           </article>
-
-//           {/* Side cards */}
-//           <div className="flex flex-col gap-6">
-//             {[side1, side2].map((p) => (
-//               <article
-//                 key={p.id}
-//                 className="flex flex-1 gap-4 rounded-2xl bg-white p-2 shadow-sm"
-//               >
-//                 {/* eslint-disable-next-line @next/next/no-img-element */}
-//                 <img
-//                   src={p.image}
-//                   alt={p.title}
-//                   className="min-h-40 w-36 shrink-0 self-stretch rounded-xl object-cover sm:w-44"
-//                 />
-//                 <div className="flex flex-1 flex-col justify-between gap-3 py-3 pr-3">
-//                   <div>
-//                     <div className="mb-3 flex items-center justify-between gap-2">
-//                       <Tag>{p.tag}</Tag>
-//                       <span className="text-xs text-zinc-400">{p.date}</span>
-//                     </div>
-//                     <h3 className="font-bold">{p.title}</h3>
-//                   </div>
-//                   <div className="flex justify-end">
-//                     <Arrow href={p.link} />
-//                   </div>
-//                 </div>
-//               </article>
-//             ))}
-//           </div>
-//         </div>
-
-//         {/* Bottom grid */}
-//         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-//           {rest.map((p) => (
-//             <article key={p.id} className="rounded-2xl bg-white p-2 shadow-sm">
-//               {/* eslint-disable-next-line @next/next/no-img-element */}
-//               <img
-//                 src={p.image}
-//                 alt={p.title}
-//                 className="h-48 w-full rounded-xl object-cover"
-//               />
-//               <div className="p-4">
-//                 <div className="mb-3 flex items-center justify-between">
-//                   <Tag>{p.tag}</Tag>
-//                   <span className="text-xs text-zinc-400">{p.date}</span>
-//                 </div>
-//                 <h3 className="mb-2 text-lg font-bold">{p.title}</h3>
-//                 <p className="text-sm text-zinc-500">{p.desc}</p>
-//                 <div className="mt-4 flex justify-end">
-//                   <Arrow href={p.link} />
-//                 </div>
-//               </div>
-//             </article>
-//           ))}
-//         </div>
-//       </div>
-//     </main>
-//   );
-// }
-
-
-
-
-// import Link from "next/link";
-
-// type Post = {
-//   id: number;
-//   title: string;
-//   desc: string;
-//   tag: string;
-//   date: string;
-//   image: string;
-//   link: string;
-// };
-
-// const posts: Post[] = [
-//   {
-//     id: 1,
-//     title: "Top 5 SEO Strategies to Boost Your Website Traffic in 2024",
-//     desc: "Unlock the secrets to climbing search engine rankings and attracting more visitors.",
-//     tag: "SEO Optimization",
-//     date: "15 Jan 2024",
-//     image: "https://picsum.photos/seed/seo/900/600",
-//     link: "#",
-//   },
-//   {
-//     id: 2,
-//     title: "The Ultimate Guide to Engaging Your Audience on Social Media",
-//     desc: "Learn how to grow and engage your audience.",
-//     tag: "Social Media",
-//     date: "20 Feb 2024",
-//     image: "https://picsum.photos/seed/social/600/600",
-//     link: "#",
-//   },
-//   {
-//     id: 3,
-//     title: "Creative Content Strategies for Businesses in 2024",
-//     desc: "Fresh ideas to make your content stand out.",
-//     tag: "Content Marketing",
-//     date: "05 Mar 2024",
-//     image: "https://picsum.photos/seed/content/600/600",
-//     link: "#",
-//   },
-//   {
-//     id: 4,
-//     title: "Modern Web Design Trends You Need to Know in 2025",
-//     desc: "Stay ahead of the curve with the latest UI/UX design trends.",
-//     tag: "Web Design",
-//     date: "10 Apr 2025",
-//     image: "https://picsum.photos/seed/webdesign/800/500",
-//     link: "#",
-//   },
-//   {
-//     id: 5,
-//     title: "Boost Your Online Store Sales with These Proven Tips",
-//     desc: "Learn how to optimize your store experience for better conversions.",
-//     tag: "E-Commerce",
-//     date: "12 May 2025",
-//     image: "https://picsum.photos/seed/ecommerce/800/500",
-//     link: "#",
-//   },
-//   {
-//     id: 6,
-//     title: "How to Build a Strong Brand Identity in a Competitive Market",
-//     desc: "Discover strategies to make your brand stand out and last.",
-//     tag: "Branding",
-//     date: "18 Jun 2025",
-//     image: "https://picsum.photos/seed/branding/800/500",
-//     link: "#",
-//   },
-// ];
-
-// function Tag({ children }: { children: React.ReactNode }) {
-//   return (
-//     <span className="rounded-full bg-black px-3 py-1 text-xs font-medium text-white">
-//       {children}
-//     </span>
-//   );
-// }
-
-// function Arrow({ href }: { href: string }) {
-//   return (
-//     <Link
-//       href={href}
-//       aria-label="Read post"
-//       className="flex h-10 w-10 items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-900 transition hover:bg-black hover:text-white"
-//     >
-//       ↗
-//     </Link>
-//   );
-// }
-
-// export default function Home() {
-//   const [featured, side1, side2, ...rest] = posts;
-
-//   return (
-//     <main className="min-h-screen bg-zinc-100 px-4 py-10 text-zinc-900">
-//       <div className="mx-auto max-w-6xl space-y-6">
-//         {/* Header */}
-//         <header className="flex items-center justify-between rounded-2xl bg-white px-6 py-4 shadow-sm">
-//           <Link href="/" className="text-lg font-bold">
-//             Deepthi
-//           </Link>
-//           <nav aria-label="Main">
-//             <ul className="flex gap-6 text-sm text-zinc-500">
-//               <li>
-//                 <Link href="/" className="hover:text-black">
-//                   Home
-//                 </Link>
-//               </li>
-//               <li>
-//                 <Link href="#blog" className="hover:text-black">
-//                   Blog
-//                 </Link>
-//               </li>
-//               <li>
-//                 <Link href="#contact" className="hover:text-black">
-//                   Contact
-//                 </Link>
-//               </li>
-//             </ul>
-//           </nav>
-//         </header>
-
-//         <h1 id="blog" className="pt-4 text-3xl font-bold">
-//           Blog
-//         </h1>
-
-//         {/* Top section */}
-//         <div className="grid gap-6 lg:grid-cols-2">
-//           {/* Featured */}
-//           <article className="rounded-2xl bg-white p-2 shadow-sm">
-//             {/* eslint-disable-next-line @next/next/no-img-element */}
-//             <img
-//               src={featured.image}
-//               alt={featured.title}
-//               className="h-64 w-full rounded-xl object-cover sm:h-80"
-//             />
-//             <div className="p-5">
-//               <div className="mb-3 flex items-center justify-between">
-//                 <Tag>{featured.tag}</Tag>
-//                 <span className="text-xs text-zinc-400">{featured.date}</span>
-//               </div>
-//               <h2 className="mb-2 text-xl font-bold">{featured.title}</h2>
-//               <p className="text-sm text-zinc-500">{featured.desc}</p>
-//               <div className="mt-4 flex justify-end">
-//                 <Arrow href={featured.link} />
-//               </div>
-//             </div>
-//           </article>
-
-//           {/* Side cards */}
-//           <div className="flex flex-col gap-6">
-//             {[side1, side2].map((p) => (
-//               <article
-//                 key={p.id}
-//                 className="flex flex-1 gap-4 rounded-2xl bg-white p-2 shadow-sm"
-//               >
-//                 {/* eslint-disable-next-line @next/next/no-img-element */}
-//                 <img
-//                   src={p.image}
-//                   alt={p.title}
-//                   className="min-h-40 w-36 shrink-0 self-stretch rounded-xl object-cover sm:w-44"
-//                 />
-//                 <div className="flex flex-1 flex-col justify-between gap-3 py-3 pr-3">
-//                   <div>
-//                     <div className="mb-3 flex items-center justify-between gap-2">
-//                       <Tag>{p.tag}</Tag>
-//                       <span className="text-xs text-zinc-400">{p.date}</span>
-//                     </div>
-//                     <h3 className="font-bold">{p.title}</h3>
-//                   </div>
-//                   <div className="flex justify-end">
-//                     <Arrow href={p.link} />
-//                   </div>
-//                 </div>
-//               </article>
-//             ))}
-//           </div>
-//         </div>
-
-//         {/* Bottom grid */}
-//         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-//           {rest.map((p) => (
-//             <article key={p.id} className="rounded-2xl bg-white p-2 shadow-sm">
-//               {/* eslint-disable-next-line @next/next/no-img-element */}
-//               <img
-//                 src={p.image}
-//                 alt={p.title}
-//                 className="h-48 w-full rounded-xl object-cover"
-//               />
-//               <div className="p-4">
-//                 <div className="mb-3 flex items-center justify-between">
-//                   <Tag>{p.tag}</Tag>
-//                   <span className="text-xs text-zinc-400">{p.date}</span>
-//                 </div>
-//                 <h3 className="mb-2 text-lg font-bold">{p.title}</h3>
-//                 <p className="text-sm text-zinc-500">{p.desc}</p>
-//                 <div className="mt-4 flex justify-end">
-//                   <Arrow href={p.link} />
-//                 </div>
-//               </div>
-//             </article>
-//           ))}
-//         </div>
-//       </div>
-//     </main>
-//   );
-// }
-
-
-
-// import Link from "next/link";
-
-// type Post = {
-//   id: number;
-//   title: string;
-//   desc: string;
-//   tag: string;
-//   date: string;
-//   image: string;
-//   link: string;
-// };
-
-// const posts: Post[] = [
-//   {
-//     id: 1,
-//     title: "Top 5 SEO Strategies to Boost Your Website Traffic in 2024",
-//     desc: "Unlock the secrets to climbing search engine rankings and attracting more visitors.",
-//     tag: "SEO Optimization",
-//     date: "15 Jan 2024",
-//     image: "https://picsum.photos/seed/seo/900/600",
-//     link: "#",
-//   },
-//   {
-//     id: 2,
-//     title: "The Ultimate Guide to Engaging Your Audience on Social Media",
-//     desc: "Learn how to grow and engage your audience.",
-//     tag: "Social Media",
-//     date: "20 Feb 2024",
-//     image: "https://picsum.photos/seed/social/600/600",
-//     link: "#",
-//   },
-//   {
-//     id: 3,
-//     title: "Creative Content Strategies for Businesses in 2024",
-//     desc: "Fresh ideas to make your content stand out.",
-//     tag: "Content Marketing",
-//     date: "05 Mar 2024",
-//     image: "https://picsum.photos/seed/content/600/600",
-//     link: "#",
-//   },
-//   {
-//     id: 4,
-//     title: "Modern Web Design Trends You Need to Know in 2025",
-//     desc: "Stay ahead of the curve with the latest UI/UX design trends.",
-//     tag: "Web Design",
-//     date: "10 Apr 2025",
-//     image: "https://picsum.photos/seed/webdesign/800/500",
-//     link: "#",
-//   },
-//   {
-//     id: 5,
-//     title: "Boost Your Online Store Sales with These Proven Tips",
-//     desc: "Learn how to optimize your store experience for better conversions.",
-//     tag: "E-Commerce",
-//     date: "12 May 2025",
-//     image: "https://picsum.photos/seed/ecommerce/800/500",
-//     link: "#",
-//   },
-//   {
-//     id: 6,
-//     title: "How to Build a Strong Brand Identity in a Competitive Market",
-//     desc: "Discover strategies to make your brand stand out and last.",
-//     tag: "Branding",
-//     date: "18 Jun 2025",
-//     image: "https://picsum.photos/seed/branding/800/500",
-//     link: "#",
-//   },
-// ];
-
-// function Tag({ children }: { children: React.ReactNode }) {
-//   return (
-//     <span className="rounded-full bg-black px-3 py-1 text-xs font-medium text-white">
-//       {children}
-//     </span>
-//   );
-// }
-
-// function Arrow({ href }: { href: string }) {
-//   return (
-//     <Link
-//       href={href}
-//       aria-label="Read post"
-//       className="flex h-10 w-10 items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-900 transition hover:bg-black hover:text-white"
-//     >
-//       ↗
-//     </Link>
-//   );
-// }
-
-// export default function Home() {
-//   const [featured, side1, side2, ...rest] = posts;
-
-//   return (
-//     <main className="min-h-screen bg-zinc-100 px-4 pb-10 text-zinc-900">
-//       <div className="mx-auto max-w-6xl space-y-6">
-//         {/* Header */}
-//         <header className="sticky top-0 z-10 -mx-4 bg-zinc-100 px-4 pt-4 pb-2">
-//           <div className="flex items-center justify-between rounded-2xl bg-white px-6 py-4 shadow-sm">
-//             <a href="#home" className="text-lg font-bold">
-//               Deepthi
-//             </a>
-//             <nav aria-label="Main">
-//               <ul className="flex gap-6 text-sm text-zinc-500">
-//                 <li>
-//                   <a href="#home" className="hover:text-black">
-//                     Home
-//                   </a>
-//                 </li>
-//                 <li>
-//                   <a href="#blog" className="hover:text-black">
-//                     Blog
-//                   </a>
-//                 </li>
-//                 <li>
-//                   <a href="#contact" className="hover:text-black">
-//                     Contact
-//                   </a>
-//                 </li>
-//               </ul>
-//             </nav>
-//           </div>
-//         </header>
-
-//         {/* Home */}
-//         <section
-//           id="home"
-//           className="scroll-mt-28 rounded-2xl bg-white p-8 shadow-sm sm:p-12"
-//         >
-//           <Tag>Frontend Developer</Tag>
-//           <h1 className="mt-4 text-4xl font-bold sm:text-5xl">
-//             Hi, I&apos;m Deepthi
-//           </h1>
-//           <p className="mt-4 max-w-xl text-zinc-500">
-//             I build clean web apps with React, Next.js and Tailwind. Read my
-//             latest posts below.
-//           </p>
-//         </section>
-
-//         {/* Blog */}
-//         <section id="blog" className="scroll-mt-28 space-y-6">
-//           <h2 className="pt-4 text-3xl font-bold">Blog</h2>
-
-//           {/* Top section */}
-//           <div className="grid gap-6 lg:grid-cols-2">
-//             {/* Featured */}
-//             <article className="rounded-2xl bg-white p-2 shadow-sm">
-//               {/* eslint-disable-next-line @next/next/no-img-element */}
-//               <img
-//                 src={featured.image}
-//                 alt={featured.title}
-//                 className="h-64 w-full rounded-xl object-cover sm:h-80"
-//               />
-//               <div className="p-5">
-//                 <div className="mb-3 flex items-center justify-between">
-//                   <Tag>{featured.tag}</Tag>
-//                   <span className="text-xs text-zinc-400">{featured.date}</span>
-//                 </div>
-//                 <h3 className="mb-2 text-xl font-bold">{featured.title}</h3>
-//                 <p className="text-sm text-zinc-500">{featured.desc}</p>
-//                 <div className="mt-4 flex justify-end">
-//                   <Arrow href={featured.link} />
-//                 </div>
-//               </div>
-//             </article>
-
-//             {/* Side cards */}
-//             <div className="flex flex-col gap-6">
-//               {[side1, side2].map((p) => (
-//                 <article
-//                   key={p.id}
-//                   className="flex flex-1 gap-4 rounded-2xl bg-white p-2 shadow-sm"
-//                 >
-//                   {/* eslint-disable-next-line @next/next/no-img-element */}
-//                   <img
-//                     src={p.image}
-//                     alt={p.title}
-//                     className="min-h-40 w-36 shrink-0 self-stretch rounded-xl object-cover sm:w-44"
-//                   />
-//                   <div className="flex flex-1 flex-col justify-between gap-3 py-3 pr-3">
-//                     <div>
-//                       <div className="mb-3 flex items-center justify-between gap-2">
-//                         <Tag>{p.tag}</Tag>
-//                         <span className="text-xs text-zinc-400">{p.date}</span>
-//                       </div>
-//                       <h3 className="font-bold">{p.title}</h3>
-//                     </div>
-//                     <div className="flex justify-end">
-//                       <Arrow href={p.link} />
-//                     </div>
-//                   </div>
-//                 </article>
-//               ))}
-//             </div>
-//           </div>
-
-//           {/* Bottom grid */}
-//           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-//             {rest.map((p) => (
-//               <article key={p.id} className="rounded-2xl bg-white p-2 shadow-sm">
-//                 {/* eslint-disable-next-line @next/next/no-img-element */}
-//                 <img
-//                   src={p.image}
-//                   alt={p.title}
-//                   className="h-48 w-full rounded-xl object-cover"
-//                 />
-//                 <div className="p-4">
-//                   <div className="mb-3 flex items-center justify-between">
-//                     <Tag>{p.tag}</Tag>
-//                     <span className="text-xs text-zinc-400">{p.date}</span>
-//                   </div>
-//                   <h3 className="mb-2 text-lg font-bold">{p.title}</h3>
-//                   <p className="text-sm text-zinc-500">{p.desc}</p>
-//                   <div className="mt-4 flex justify-end">
-//                     <Arrow href={p.link} />
-//                   </div>
-//                 </div>
-//               </article>
-//             ))}
-//           </div>
-//         </section>
-
-//         {/* Contact */}
-//         <section
-//           id="contact"
-//           className="scroll-mt-28 rounded-2xl bg-black p-8 text-white shadow-sm"
-//         >
-//           <h2 className="mb-2 text-2xl font-bold">Contact</h2>
-//           <p className="mb-4 text-sm text-zinc-400">Send me a message:</p>
-//           <a href="mailto:deepthinair@gmail.com" className="text-sm underline">
-//             deepthinair@gmail.com
+//     <main className="min-h-screen bg-neutral-950 text-neutral-100 antialiased">
+//       {/* Navbar */}
+//       <header className="sticky top-0 z-50 border-b border-white/10 bg-neutral-950/70 backdrop-blur-lg">
+//         <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+//           <a href="#" className="text-lg font-bold tracking-tight">
+//             <span className="text-emerald-400">Deepthi.M</span>
 //           </a>
-//         </section>
+//           <ul className="hidden gap-8 text-sm text-neutral-300 md:flex">
+//             {nav.map((n) => (
+//               <li key={n.href}>
+//                 <a href={n.href} className="transition hover:text-emerald-400">
+//                   {n.label}
+//                 </a>
+//               </li>
+//             ))}
+//           </ul>
+//           <a
+//             href="#contact"
+//             className="rounded-full bg-emerald-500 px-5 py-2 text-sm font-semibold text-black transition hover:bg-emerald-400"
+//           >
+//             Hire Me
+//           </a>
+//         </nav>
+//       </header>
 
-//         <footer className="py-4 text-center text-sm text-zinc-400">
-//           © {new Date().getFullYear()} Deepthi
-//         </footer>
-//       </div>
+//       {/* Hero */}
+//       <section className="relative overflow-hidden">
+//         <div className="pointer-events-none absolute -top-40 left-1/2 h-[500px] w-[800px] -translate-x-1/2 rounded-full bg-emerald-500/10 blur-3xl" />
+//         <div className="relative mx-auto flex max-w-6xl flex-col-reverse items-center justify-between gap-12 px-6 py-20 md:flex-row md:py-28">
+//           <div className="max-w-xl text-center md:text-left">
+//             <span className="inline-block rounded-full border border-emerald-400/30 bg-emerald-400/10 px-4 py-1 text-xs font-medium text-emerald-400">
+//               Available for opportunities
+//             </span>
+//             <h1 className="mt-6 text-4xl font-extrabold leading-tight sm:text-6xl">
+//               Hi, I&apos;m <span className="text-emerald-400">Deepthi.M</span>
+//             </h1>
+//             <h2 className="mt-3 text-xl text-neutral-400 sm:text-2xl">
+//               Frontend Developer | React &amp; Next.js
+//             </h2>
+//             <p className="mt-5 leading-relaxed text-neutral-400">
+//               I build clean, fast and responsive websites with modern tools,
+//               focused on great user experience.
+//             </p>
+//             <div className="mt-8 flex flex-wrap justify-center gap-4 md:justify-start">
+//               <a
+//                 href="#projects"
+//                 className="rounded-lg bg-emerald-500 px-7 py-3 font-semibold text-black transition hover:bg-emerald-400"
+//               >
+//                 View Projects
+//               </a>
+//               <a
+//                 href="#contact"
+//                 className="rounded-lg border border-white/15 px-7 py-3 font-semibold transition hover:border-emerald-400 hover:text-emerald-400"
+//               >
+//                 Contact Me
+//               </a>
+//             </div>
+//           </div>
+
+//           <div className="relative shrink-0">
+//             <div className="absolute -inset-3 rounded-full bg-gradient-to-tr from-emerald-400 to-sky-500 opacity-60 blur-xl" />
+//             <div className="relative h-64 w-64 overflow-hidden rounded-full border-4 border-neutral-900 bg-neutral-900 ring-2 ring-emerald-400 sm:h-80 sm:w-80">
+//               <Image
+//                 src="/Deepu.png"
+//                 alt="Profile photo"
+//                 fill
+//                 sizes="320px"
+//                 priority
+//                 className="origin-[center_30%] scale-[1.12] object-cover object-top"
+//               />
+//             </div>
+//           </div>
+//         </div>
+//       </section>
+
+//       {/* Stats */}
+//       <section className="mx-auto max-w-6xl px-6">
+//         <div className="grid grid-cols-3 divide-x divide-white/10 rounded-2xl border border-white/10 bg-white/[0.03] py-8">
+//           {stats.map((s) => (
+//             <div key={s.label} className="text-center">
+//               <p className="text-3xl font-bold text-emerald-400 sm:text-4xl">{s.value}</p>
+//               <p className="mt-1 text-xs text-neutral-400 sm:text-sm">{s.label}</p>
+//             </div>
+//           ))}
+//         </div>
+//       </section>
+
+//       {/* About */}
+//       <section id="about" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-24">
+//         <h2 className="text-3xl font-bold">
+//           About <span className="text-emerald-400">Me</span>
+//         </h2>
+//         <div className="mt-3 h-1 w-16 rounded bg-emerald-400" />
+//         <p className="mt-8 max-w-3xl leading-relaxed text-neutral-400">
+//           Write a few lines about yourself here: who you are, your background,
+//           what you are learning, and what kind of work you are looking for.
+//           Keep it short, clear and honest.
+//         </p>
+//       </section>
+
+//       {/* Skills */}
+//       <section id="skills" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-16">
+//         <h2 className="text-3xl font-bold">
+//           My <span className="text-emerald-400">Skills</span>
+//         </h2>
+//         <div className="mt-3 h-1 w-16 rounded bg-emerald-400" />
+//         <div className="mt-10 grid gap-6 md:grid-cols-3">
+//           {skillGroups.map((g) => (
+//             <div
+//               key={g.title}
+//               className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 transition hover:border-emerald-400/50"
+//             >
+//               <h3 className="mb-4 text-lg font-semibold">{g.title}</h3>
+//               <div className="flex flex-wrap gap-2">
+//                 {g.items.map((i) => (
+//                   <span
+//                     key={i}
+//                     className="rounded-full bg-neutral-800 px-3 py-1 text-sm text-neutral-300"
+//                   >
+//                     {i}
+//                   </span>
+//                 ))}
+//               </div>
+//             </div>
+//           ))}
+//         </div>
+//       </section>
+
+//       {/* Projects */}
+//       <section id="projects" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-24">
+//         <h2 className="text-3xl font-bold">
+//           My <span className="text-emerald-400">Projects</span>
+//         </h2>
+//         <div className="mt-3 h-1 w-16 rounded bg-emerald-400" />
+//         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+//           {projects.map((p) => (
+//             <article
+//               key={p.title}
+//               className="group flex flex-col rounded-2xl border border-white/10 bg-white/[0.03] p-6 transition hover:-translate-y-1 hover:border-emerald-400/50"
+//             >
+//               <h3 className="text-xl font-semibold">{p.title}</h3>
+//               <p className="mt-3 flex-1 text-sm leading-relaxed text-neutral-400">{p.desc}</p>
+//               <div className="mt-5 flex flex-wrap gap-2">
+//                 {p.tech.map((t) => (
+//                   <span
+//                     key={t}
+//                     className="rounded-md bg-emerald-400/10 px-2 py-1 text-xs text-emerald-400"
+//                   >
+//                     {t}
+//                   </span>
+//                 ))}
+//               </div>
+//               <a
+//                 href={p.link}
+//                 className="mt-5 text-sm font-medium text-emerald-400 transition group-hover:translate-x-1"
+//               >
+//                 View Project →
+//               </a>
+//             </article>
+//           ))}
+//         </div>
+//       </section>
+
+//       {/* Contact */}
+//       <section id="contact" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-24">
+//         <div className="rounded-3xl border border-white/10 bg-gradient-to-br from-emerald-500/10 to-transparent p-10 text-center sm:p-16">
+//           <h2 className="text-3xl font-bold sm:text-4xl">
+//             Let&apos;s work <span className="text-emerald-400">together</span>
+//           </h2>
+//           <p className="mx-auto mt-4 max-w-xl text-neutral-400">
+//             Have a project in mind or want to say hello? My inbox is always open.
+//           </p>
+//           <div className="mt-8 flex flex-wrap justify-center gap-4">
+//             <a
+//               href="mailto:you@example.com"
+//               className="rounded-lg bg-emerald-500 px-7 py-3 font-semibold text-black transition hover:bg-emerald-400"
+//             >
+//               Deepu@gmail.com
+//             </a>
+//             <a
+//               href="https://github.com/Deepthi.M"
+//               target="_blank"
+//               rel="noreferrer"
+//               className="rounded-lg border border-white/15 px-7 py-3 font-semibold transition hover:border-emerald-400 hover:text-emerald-400"
+//             >
+//               GitHub
+//             </a>
+//             <a
+//               href="https://linkedin.com/in/Deepthi.M"
+//               target="_blank"
+//               rel="noreferrer"
+//               className="rounded-lg border border-white/15 px-7 py-3 font-semibold transition hover:border-emerald-400 hover:text-emerald-400"
+//             >
+//               LinkedIn
+//             </a>
+//           </div>
+//         </div>
+//       </section>
+
+//       {/* Footer */}
+//       <footer className="border-t border-white/10 py-8 text-center text-sm text-neutral-500">
+//         © {new Date().getFullYear()} Deepthi . All rights reserved.
+//       </footer>
 //     </main>
 //   );
 // }
 
+import Image from "next/image";
 
+const nav = [
+  { label: "About", href: "#about" },
+  { label: "Skills", href: "#skills" },
+  { label: "Projects", href: "#projects" },
+  { label: "Contact", href: "#contact" },
+];
 
+const stats = [
+  { value: "1+", label: "Years Learning" },
+  { value: "5+", label: "Projects Built" },
+  { value: "10+", label: "Technologies" },
+];
 
-import Link from "next/link";
-import { posts } from "../data/posts";
+const skillGroups = [
+  { title: "Frontend", items: ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Next.js"] },
+  { title: "Styling", items: ["Tailwind CSS", "Responsive Design", "Flexbox & Grid"] },
+  { title: "Tools", items: ["Git & GitHub", "VS Code", "npm", "Vercel"] },
+];
 
-function Tag({ children }: { children: React.ReactNode }) {
-  return (
-    <span className="rounded-full bg-black px-3 py-1 text-xs font-medium text-white">
-      {children}
-    </span>
-  );
-}
-
-function Arrow({ href }: { href: string }) {
-  return (
-    <Link
-      href={href}
-      aria-label="Read post"
-      className="flex h-10 w-10 items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-900 transition hover:bg-black hover:text-white"
-    >
-      ↗
-    </Link>
-  );
-}
+const projects = [
+  {
+    title: "Villa Agency",
+    desc: "Responsive real estate website to browse and showcase villas and properties.",
+    tech: ["HTML", "CSS", "JavaScript"],
+    image: "/villaagency.png",
+    link: "#",
+  },
+  {
+    title: "Mediplus",
+    desc: "Clean and responsive medical website with services, doctors and appointment sections.",
+    tech: ["HTML", "CSS", "JavaScript"],
+    image: "/Mediplus.png",
+    link: "#",
+  },
+  {
+    title: "Portfolio Website",
+    desc: "My personal single page portfolio built with Next.js and Tailwind CSS.",
+    tech: ["Next.js", "TypeScript", "Tailwind"],
+    image: "/Deepu%20porfolio%20website.png",
+    link: "/",
+  },
+];
 
 export default function Home() {
-  const [featured, side1, side2, ...rest] = posts;
-
   return (
-    <main className="min-h-screen bg-zinc-100 px-4 pb-10 text-zinc-900">
-      <div className="mx-auto max-w-6xl space-y-6">
-        {/* Header */}
-        <header className="sticky top-0 z-10 -mx-4 bg-zinc-100 px-4 pt-4 pb-2">
-          <div className="flex items-center justify-between rounded-2xl bg-white px-6 py-4 shadow-sm">
-            <a href="#home" className="text-lg font-bold">
-              Deepthi
-            </a>
-            <nav aria-label="Main">
-              <ul className="flex gap-6 text-sm text-zinc-500">
-                <li>
-                  <a href="#home" className="hover:text-black">
-                    Home
-                  </a>
-                </li>
-                <li>
-                  <a href="#blog" className="hover:text-black">
-                    Blog
-                  </a>
-                </li>
-                <li>
-                  <a href="#contact" className="hover:text-black">
-                    Contact
-                  </a>
-                </li>
-              </ul>
-            </nav>
-          </div>
-        </header>
+    <main className="min-h-screen bg-neutral-950 text-neutral-100 antialiased">
+      {/* Navbar */}
+      <header className="sticky top-0 z-50 border-b border-white/10 bg-neutral-950/70 backdrop-blur-lg">
+        <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+          <a href="#" className="text-lg font-bold tracking-tight">
+            <span className="text-emerald-400">Deepthi.M</span>
+          </a>
+          <ul className="hidden gap-8 text-sm text-neutral-300 md:flex">
+            {nav.map((n) => (
+              <li key={n.href}>
+                <a href={n.href} className="transition hover:text-emerald-400">
+                  {n.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <a
+            href="#contact"
+            className="rounded-full bg-emerald-500 px-5 py-2 text-sm font-semibold text-black transition hover:bg-emerald-400"
+          >
+            Hire Me
+          </a>
+        </nav>
+      </header>
 
-        {/* Home */}
-        <section
-          id="home"
-          className="scroll-mt-28 rounded-2xl bg-white p-8 shadow-sm sm:p-12"
-        >
-          <Tag>Frontend Developer</Tag>
-          <h1 className="mt-4 text-4xl font-bold sm:text-5xl">
-            Hi, I&apos;m Deepthi
-          </h1>
-          <p className="mt-4 max-w-xl text-zinc-500">
-            I build clean web apps with React, Next.js and Tailwind. Read my
-            latest posts below.
-          </p>
-        </section>
-
-        {/* Blog */}
-        <section id="blog" className="scroll-mt-28 space-y-6">
-          <h2 className="pt-4 text-3xl font-bold">Blog</h2>
-
-          {/* Top section */}
-          <div className="grid gap-6 lg:grid-cols-2">
-            {/* Featured */}
-            <article className="rounded-2xl bg-white p-2 shadow-sm">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={featured.image}
-                alt={featured.title}
-                className="h-64 w-full rounded-xl object-cover sm:h-80"
-              />
-              <div className="p-5">
-                <div className="mb-3 flex items-center justify-between">
-                  <Tag>{featured.tag}</Tag>
-                  <span className="text-xs text-zinc-400">{featured.date}</span>
-                </div>
-                <h3 className="mb-2 text-xl font-bold">{featured.title}</h3>
-                <p className="text-sm text-zinc-500">{featured.desc}</p>
-                <div className="mt-4 flex justify-end">
-                  <Arrow href={`/blog/${featured.id}`} />
-                </div>
-              </div>
-            </article>
-
-            {/* Side cards */}
-            <div className="flex flex-col gap-6">
-              {[side1, side2].map((p) => (
-                <article
-                  key={p.id}
-                  className="flex flex-1 gap-4 rounded-2xl bg-white p-2 shadow-sm"
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={p.image}
-                    alt={p.title}
-                    className="min-h-40 w-36 shrink-0 self-stretch rounded-xl object-cover sm:w-44"
-                  />
-                  <div className="flex flex-1 flex-col justify-between gap-3 py-3 pr-3">
-                    <div>
-                      <div className="mb-3 flex items-center justify-between gap-2">
-                        <Tag>{p.tag}</Tag>
-                        <span className="text-xs text-zinc-400">{p.date}</span>
-                      </div>
-                      <h3 className="font-bold">{p.title}</h3>
-                    </div>
-                    <div className="flex justify-end">
-                      <Arrow href={`/blog/${p.id}`} />
-                    </div>
-                  </div>
-                </article>
-              ))}
+      {/* Hero */}
+      <section className="relative overflow-hidden">
+        <div className="pointer-events-none absolute -top-40 left-1/2 h-[500px] w-[800px] -translate-x-1/2 rounded-full bg-emerald-500/10 blur-3xl" />
+        <div className="relative mx-auto flex max-w-6xl flex-col-reverse items-center justify-between gap-12 px-6 py-20 md:flex-row md:py-28">
+          <div className="max-w-xl text-center md:text-left">
+            <span className="inline-block rounded-full border border-emerald-400/30 bg-emerald-400/10 px-4 py-1 text-xs font-medium text-emerald-400">
+              Available for opportunities
+            </span>
+            <h1 className="mt-6 text-4xl font-extrabold leading-tight sm:text-6xl">
+              Hi, I&apos;m <span className="text-emerald-400">Deepthi.M</span>
+            </h1>
+            <h2 className="mt-3 text-xl text-neutral-400 sm:text-2xl">
+              Python Fullstack Developer
+            </h2>
+            <p className="mt-5 leading-relaxed text-neutral-400">
+              I build clean, fast and responsive websites with modern tools,
+              focused on great user experience.
+            </p>
+            <div className="mt-8 flex flex-wrap justify-center gap-4 md:justify-start">
+              <a
+                href="#projects"
+                className="rounded-lg bg-emerald-500 px-7 py-3 font-semibold text-black transition hover:bg-emerald-400"
+              >
+                View Projects
+              </a>
+              <a
+                href="#contact"
+                className="rounded-lg border border-white/15 px-7 py-3 font-semibold transition hover:border-emerald-400 hover:text-emerald-400"
+              >
+                Contact Me
+              </a>
             </div>
           </div>
 
-          {/* Bottom grid */}
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {rest.map((p) => (
-              <article key={p.id} className="rounded-2xl bg-white p-2 shadow-sm">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+          <div className="relative shrink-0">
+            <div className="absolute -inset-3 rounded-full bg-gradient-to-tr from-emerald-400 to-sky-500 opacity-60 blur-xl" />
+            <div className="relative h-64 w-64 overflow-hidden rounded-full border-4 border-neutral-900 bg-neutral-900 ring-2 ring-emerald-400 sm:h-80 sm:w-80">
+              <Image
+                src="/Deepu.png"
+                alt="Profile photo"
+                fill
+                sizes="320px"
+                priority
+                className="origin-[center_30%] scale-[1.12] object-cover object-top"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Stats */}
+      <section className="mx-auto max-w-6xl px-6">
+        <div className="grid grid-cols-3 divide-x divide-white/10 rounded-2xl border border-white/10 bg-white/[0.03] py-8">
+          {stats.map((s) => (
+            <div key={s.label} className="text-center">
+              <p className="text-3xl font-bold text-emerald-400 sm:text-4xl">{s.value}</p>
+              <p className="mt-1 text-xs text-neutral-400 sm:text-sm">{s.label}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* About */}
+      <section id="about" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-24">
+        <h2 className="text-3xl font-bold">
+          About <span className="text-emerald-400">Me</span>
+        </h2>
+        <div className="mt-3 h-1 w-16 rounded bg-emerald-400" />
+        <p className="mt-8 max-w-3xl leading-relaxed text-neutral-400">
+          Write a few lines about yourself here: who you are, your background,
+          what you are learning, and what kind of work you are looking for.
+          Keep it short, clear and honest.
+        </p>
+      </section>
+
+      {/* Skills */}
+      <section id="skills" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-16">
+        <h2 className="text-3xl font-bold">
+          My <span className="text-emerald-400">Skills</span>
+        </h2>
+        <div className="mt-3 h-1 w-16 rounded bg-emerald-400" />
+        <div className="mt-10 grid gap-6 md:grid-cols-3">
+          {skillGroups.map((g) => (
+            <div
+              key={g.title}
+              className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 transition hover:border-emerald-400/50"
+            >
+              <h3 className="mb-4 text-lg font-semibold">{g.title}</h3>
+              <div className="flex flex-wrap gap-2">
+                {g.items.map((i) => (
+                  <span
+                    key={i}
+                    className="rounded-full bg-neutral-800 px-3 py-1 text-sm text-neutral-300"
+                  >
+                    {i}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Projects */}
+      <section id="projects" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-24">
+        <h2 className="text-3xl font-bold">
+          My <span className="text-emerald-400">Projects</span>
+        </h2>
+        <div className="mt-3 h-1 w-16 rounded bg-emerald-400" />
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {projects.map((p) => (
+            <article
+              key={p.title}
+              className="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] transition hover:-translate-y-1 hover:border-emerald-400/50"
+            >
+              <div className="relative aspect-video w-full overflow-hidden bg-neutral-800">
+                <Image
                   src={p.image}
                   alt={p.title}
-                  className="h-48 w-full rounded-xl object-cover"
+                  fill
+                  sizes="(min-width: 1024px) 384px, (min-width: 640px) 50vw, 100vw"
+                  className="object-cover object-top transition duration-500 group-hover:scale-105"
                 />
-                <div className="p-4">
-                  <div className="mb-3 flex items-center justify-between">
-                    <Tag>{p.tag}</Tag>
-                    <span className="text-xs text-zinc-400">{p.date}</span>
-                  </div>
-                  <h3 className="mb-2 text-lg font-bold">{p.title}</h3>
-                  <p className="text-sm text-zinc-500">{p.desc}</p>
-                  <div className="mt-4 flex justify-end">
-                    <Arrow href={`/blog/${p.id}`} />
-                  </div>
+              </div>
+              <div className="flex flex-1 flex-col p-6">
+                <h3 className="text-xl font-semibold">{p.title}</h3>
+                <p className="mt-3 flex-1 text-sm leading-relaxed text-neutral-400">{p.desc}</p>
+                <div className="mt-5 flex flex-wrap gap-2">
+                  {p.tech.map((t) => (
+                    <span
+                      key={t}
+                      className="rounded-md bg-emerald-400/10 px-2 py-1 text-xs text-emerald-400"
+                    >
+                      {t}
+                    </span>
+                  ))}
                 </div>
-              </article>
-            ))}
+                <a
+                  href={p.link}
+                  className="mt-5 text-sm font-medium text-emerald-400 transition group-hover:translate-x-1"
+                >
+                  View Project →
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* Contact */}
+      <section id="contact" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-24">
+        <div className="rounded-3xl border border-white/10 bg-gradient-to-br from-emerald-500/10 to-transparent p-10 text-center sm:p-16">
+          <h2 className="text-3xl font-bold sm:text-4xl">
+            Let&apos;s work <span className="text-emerald-400">together</span>
+          </h2>
+          <p className="mx-auto mt-4 max-w-xl text-neutral-400">
+            Have a project in mind or want to say hello? My inbox is always open.
+          </p>
+          <div className="mt-8 flex flex-wrap justify-center gap-4">
+            <a
+              href="mailto:Deepu@gmail.com"
+              className="rounded-lg bg-emerald-500 px-7 py-3 font-semibold text-black transition hover:bg-emerald-400"
+            >
+              Deepu@gmail.com
+            </a>
+            <a
+              href="https://github.com/Deepthi.M"
+              target="_blank"
+              rel="noreferrer"
+              className="rounded-lg border border-white/15 px-7 py-3 font-semibold transition hover:border-emerald-400 hover:text-emerald-400"
+            >
+              GitHub
+            </a>
+            <a
+              href="https://linkedin.com/in/Deepthi.M"
+              target="_blank"
+              rel="noreferrer"
+              className="rounded-lg border border-white/15 px-7 py-3 font-semibold transition hover:border-emerald-400 hover:text-emerald-400"
+            >
+              LinkedIn
+            </a>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* Contact */}
-        <section
-          id="contact"
-          className="scroll-mt-28 rounded-2xl bg-black p-8 text-white shadow-sm"
-        >
-          <h2 className="mb-2 text-2xl font-bold">Contact</h2>
-          <p className="mb-4 text-sm text-zinc-400">Send me a message:</p>
-          <a href="mailto:deepthinair@gmail.com" className="text-sm underline">
-            deepthinair@gmail.com
-          </a>
-        </section>
-
-        <footer className="py-4 text-center text-sm text-zinc-400">
-          © {new Date().getFullYear()} Deepthi M
-        </footer>
-      </div>
+      {/* Footer */}
+      <footer className="border-t border-white/10 py-8 text-center text-sm text-neutral-500">
+        © {new Date().getFullYear()} Deepthi . All rights reserved.
+      </footer>
     </main>
   );
 }
