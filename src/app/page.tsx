@@ -634,8 +634,9 @@
 
 
 
+import { posts } from "@/data/posts";
 import Link from "next/link";
-import { posts } from "../data/posts";
+// import { posts } from "../data/posts";
 
 function Tag({ children }: { children: React.ReactNode }) {
   return (
