@@ -82,7 +82,7 @@ export default function Home() {
               Hi, I&apos;m <span className="text-emerald-400">Deepthi.M</span>
             </h1>
             <h2 className="mt-3 text-xl text-neutral-400 sm:text-2xl">
-              Python Fullstack Developer Anku
+              Python Fullstack Developer shaaa
             </h2>
             <p className="mt-5 leading-relaxed text-neutral-400">
               I build clean, fast and responsive websites with modern tools,
