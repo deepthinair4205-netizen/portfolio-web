@@ -50,7 +50,7 @@ export default function Home() {
       <header className="sticky top-0 z-50 border-b border-white/10 bg-neutral-950/70 backdrop-blur-lg">
         <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
           <a href="#" className="text-lg font-bold tracking-tight">
-            <span className="text-emerald-400">Deepthi.M</span>
+            <span className="text-emerald-400">Deepthi</span>
           </a>
           <ul className="hidden gap-8 text-sm text-neutral-300 md:flex">
             {nav.map((n) => (
@@ -82,7 +82,7 @@ export default function Home() {
               Hi, I&apos;m <span className="text-emerald-400">Deepthi.M</span>
             </h1>
             <h2 className="mt-3 text-xl text-neutral-400 sm:text-2xl">
-              Python Fullstack Developer shaaa
+              Python FullStack Developer Anku
             </h2>
             <p className="mt-5 leading-relaxed text-neutral-400">
               I build clean, fast and responsive websites with modern tools,
@@ -211,7 +211,7 @@ export default function Home() {
                   href={p.link}
                   className="mt-5 text-sm font-medium text-emerald-400 transition group-hover:translate-x-1"
                 >
-                  View Project →
+                  {/* View Project → */}
                 </a>
               </div>
             </article>
@@ -233,10 +233,10 @@ export default function Home() {
               href="mailto:Deepu@gmail.com"
               className="rounded-lg bg-emerald-500 px-7 py-3 font-semibold text-black transition hover:bg-emerald-400"
             >
-              Deepu@gmail.com
+              deepu@gmail.com
             </a>
             <a
-              href="https://github.com/Deepthi.M"
+              href="https://github.com/deepthinair4205-netizen/portfolio-web"
               target="_blank"
               rel="noreferrer"
               className="rounded-lg border border-white/15 px-7 py-3 font-semibold transition hover:border-emerald-400 hover:text-emerald-400"
@@ -244,7 +244,7 @@ export default function Home() {
               GitHub
             </a>
             <a
-              href="https://linkedin.com/in/Deepthi.M"
+              href="https://www.linkedin.com/in/deepthi-m-7999a03b7/"
               target="_blank"
               rel="noreferrer"
               className="rounded-lg border border-white/15 px-7 py-3 font-semibold transition hover:border-emerald-400 hover:text-emerald-400"
